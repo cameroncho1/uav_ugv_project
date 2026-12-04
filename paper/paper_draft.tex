@@ -1,0 +1,260 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{longtable}
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+
+% ---- colours used by the figures ----
+\definecolor{ugvblue}{RGB}{37,99,235}
+\definecolor{ugvgrey}{RGB}{150,155,165}
+\definecolor{ugvgrid}{RGB}{228,230,235}
+\tikzset{ugvref/.style={draw=black!45, thin}}
+\captionsetup{font=small, labelfont=bf}
+
+% ---- section owners (remove before submission) ----
+\newcommand{\owner}[1]{\texorpdfstring{ {\normalfont\small\color{ugvblue}[#1]}}{}}
+
+\usepackage[backend=biber, style=numeric]{biblatex}
+% \addbibresource{references.bib} % add in a references.bib file
+
+
+\title{CSCI513: Efficient and Fault Tolerant UGV Pathfinding with UAV Assistance}
+% Student numbers come from the untracked student_ids.tex, when present.
+\newcommand{\sidA}{}\newcommand{\sidB}{}\newcommand{\sidC}{}\newcommand{\sidD}{}\newcommand{\sidE}{}
+\InputIfFileExists{student_ids.tex}{}{}
+\author{Jeremy Yin\sidA{}, Rylan Wade\sidB{},\and Sophie Siemsgluess\sidC{}, Ethan Palosh\sidD{},\and Cameron Cho\sidE{}}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Abstract\owner{Unassigned}}
+
+\section{Introduction\owner{Cameron}}
+
+% \subsection{Project Motivation} <= probably can go here without a subsection header
+
+\subsection{Problem Statement\owner{Cameron}}
+
+\subsection{Contributions\owner{Cameron}}
+
+\section{Background and Related Work\owner{Sophie, Jeremy}}
+
+\subsection{Simulation Environments\owner{Sophie}}
+
+\subsection{Perception and Mapping\owner{Sophie}}
+
+\subsection{Path Planning\owner{Sophie}}
+
+\subsection{Fault Detection\owner{Jeremy}}
+
+\subsubsection{Fault Types\owner{Jeremy}}
+
+\subsubsection{Time vs Frequency Domain Analysis\owner{Jeremy}}
+
+\subsection{Cooperative Localization\owner{Sophie}}
+
+\subsection{Temporal Logic and Model Checking\owner{Sophie}}
+
+\section{Solution Overview\owner{Rylan, Ethan, Jeremy}}
+
+\subsection{Cooperative Localization and Supervision\owner{Rylan}}
+
+\subsection{Path Planning\owner{Ethan}}
+
+\subsection{Fault Detection\owner{Jeremy}}
+
+\subsubsection{Experimental Setup\owner{Jeremy}}
+
+Every model learns to flag which of 11 sensor channels is faulty, from simulated drives of a two-wheel UGV in Gazebo.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Experimental setup.}
+\begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Item} & \textbf{Value} \\
+\midrule
+Drives & 30 clean drives of 120 s (seeds 1000--1029): 20 training, 5 validation, 5 test. 30 extra 300 s training drives (seeds 1030--1059). \\
+Driving & Seeded open-loop segments: stop, straight, arc, spin, weave, speed ramp; up to 0.8 m/s and 1.2 rad/s \\
+Faultable channels (11) & IMU \texttt{wx wy wz ax ay az}; wheel odometry \texttt{vx wz}; GPS latitude, longitude, altitude \\
+Reference inputs & Commanded linear and angular speed; wheel-odometry position (used only to reference GPS) \\
+Nominal noise & Gaussian on every channel, e.g. 0.01 rad/s (gyro), 0.1 m/s\textsuperscript{2} (accelerometer), 1.5 m (GPS horizontal) \\
+Fault types & \textbf{Short:} 3--8 spikes of 6--15$\sigma$ within 5--20 s. \textbf{Noise:} extra noise of 3--8$\sigma$ for 5--30 s (30--120 s on the long drives). \textbf{Constant:} offset of 3--10$\sigma$ from onset to end of drive. $\sigma$ is the channel's nominal noise. One fault per variant. \\
+Channel layout & Each channel's window is scored on its own, with no channel identity or other sensors \\
+Multivariate layout & 2 s windows (100 steps at 50 Hz) holding all 15 features; 11 sigmoid outputs, one per channel \\
+Domains & Time (standardized samples) or frequency (FFT magnitude per feature, 51 bins) \\
+Models & BiLSTM (88,711 parameters), RNN (9,011), GRU (25,911), autoencoder (151,550; 169,610 after redesign), plus ensembles and votes \\
+Test set (\texttt{test\_\allowbreak{}extra}) & 165 faults on the 5 test drives: every channel $\times$ every fault type, 5 times. Never used for training, checkpoints or thresholds. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three metrics compare models across layouts and window lengths:
+
+\begin{itemize}
+  \item \textbf{Event recall:} fraction of the 165 injected faults flagged at least once on the correct channel.
+  \item \textbf{Clean time flagged:} fraction of fault-free channel time that is falsely flagged, averaged over the 11 channels.
+  \item \textbf{Window precision:} fraction of flagged (window, channel) pairs that are truly faulty.
+\end{itemize}
+
+\section{Methods and Algorithms\owner{Ethan, Jeremy}}
+
+\subsection{Path Planning\owner{Ethan}}
+
+\subsection{Fault Detection Machine Learning Models Explored\owner{Jeremy}}
+
+\subsubsection{Autoencoder (AE)\owner{Jeremy}}
+
+\subsubsection{Recurrent Reural Network (RNN)\owner{Jeremy}}
+
+\subsubsection{Gated Recurrent Unit (GRU)\owner{Jeremy}}
+
+\subsubsection{Bidirectional Long Short-Term Memory (BiLSTM)\owner{Jeremy}}
+
+\subsubsection{Ensembling vs Specialists vs Multivariate\owner{Jeremy}}
+
+\subsubsection{Live Detection and Flag Persistence\owner{Jeremy}}
+
+\subsection{Cooperative Localization\owner{Rylan, proposed}}
+
+\subsection{Navigation Supervisor and Formal Verification\owner{Rylan, proposed}}
+
+\section{Implementation\owner{Cameron}}
+
+\subsection{Software Framework\owner{Cameron}}
+
+\subsection{System Integration\owner{Cameron}}
+
+\subsection{Integration Challenges\owner{Cameron}}
+
+\section{Experimental Results\owner{Rylan}}
+
+\subsection{Experimental Setup and Metrics\owner{Rylan}}
+
+\subsection{Cooperative Localization Results\owner{Rylan}}
+
+\subsection{Path Planning and Navigation Results\owner{Rylan}}
+
+\subsection{Fault Detection Numerical Results\owner{Rylan}}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=0.6\linewidth, xmode=log, xmin=0.02, xmax=20, ymin=0.3, ymax=1.08,
+  xtick={0.03,0.1,0.3,1,3,10}, xticklabels={0.03\%,0.1\%,0.3\%,1\%,3\%,10\%},
+  ytick={0.4,0.6,0.8,1.0}, yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/fixed zerofill},
+  xlabel={Clean time flagged, log scale (left = fewer false alarms)}, ylabel={Event recall (up = more faults found)},
+  grid=major, grid style={ugvgrid}, tick label style={font=\footnotesize}, label style={font=\small},
+  legend style={font=\footnotesize, at={(0.02,0.03)}, anchor=south west}, legend cell align=left]
+\addplot[only marks, mark=*, mark size=2.2pt, ugvgrey, fill opacity=0.8] coordinates {(1.0,0.509) (1.15,0.618) (3.26,0.503) (0.04,0.358) (1.6,0.594) (1.8,0.618) (2.58,0.679) (2.92,0.764) (0.99,0.77) (0.39,0.776) (3.93,0.6) (0.53,0.497) (0.44,0.412) (0.89,0.448) (1.4,0.788) (1.28,0.806) (0.3,0.812) (0.18,0.885) (12.13,0.812) (5.8,0.782) (1.21,0.618) (2.58,0.673) (1.49,0.848) (2.74,0.903) (1.16,0.642) (6.22,0.642) (1.3,0.655) (6.52,0.667) (1.48,0.612) (3.48,0.667) (1.49,0.606) (4.31,0.679) (2.76,0.964) (2.9,0.982) (2.1,0.927) (2.94,0.982) (0.77,0.636) (0.73,0.612) (1.32,0.909) (1.89,0.97)};
+\addlegendentry{Every other model}
+\addplot[only marks, mark=*, mark size=2.6pt, ugvblue] coordinates {(0.13,0.964) (0.49,0.945) (0.16,0.97) (1.02,0.964) (0.03,0.939) (0.21,0.939)};
+\addlegendentry{Round 2 (balanced faults; GRU, BiLSTM and their vote)}
+\draw[ugvref] (axis cs:0.16,0.970) -- (axis cs:0.2,1.035) node[right, font=\scriptsize, text=black, inner sep=1pt] {Round-2 GRU and BiLSTM, time};
+\draw[ugvref] (axis cs:0.03,0.939) -- (axis cs:0.03,0.87) node[below right, font=\scriptsize, text=black, inner sep=1pt, xshift=-4pt] {2-of-3 vote, time};
+\draw[ugvref] (axis cs:12.13,0.812) -- (axis cs:7,0.86) node[left, font=\scriptsize, text=black, inner sep=1pt] {Plain RNN, multivariate};
+\draw[ugvref] (axis cs:2.90,0.982) -- (axis cs:3.6,1.035) node[right, font=\scriptsize, text=black, inner sep=1pt] {Per-channel specialists};
+\draw[ugvref] (axis cs:1.16,0.642) -- (axis cs:1.16,0.50) node[below, font=\scriptsize, text=black, inner sep=1pt] {Autoencoders, all variants};
+\end{axis}
+\end{tikzpicture}
+\caption[Round-2 networks find the most faults with the fewest false alarms (event recall against clean time flagged for 46 models on the 165 test faults)]{Round-2 networks find the most faults with the fewest false alarms (event recall against clean time flagged for 46 models on the 165 test faults). {\footnotesize Source: models/results/*.json via summarize\_results.py \textperiodcentered{} 165 test faults \textperiodcentered{} default decision rules}}
+\label{fig:scatter}
+\end{figure}
+
+Default decision rules (logit \textgreater{} 0; autoencoder 99th percentile of clean training error). Channel-layout rows are rescored with the same metrics.
+
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.3cm}lrrrrrr}
+\caption{Every model on the 165 test faults (default decision rules).}\label{tab:appendix}\\
+\toprule
+\textbf{Round} & \textbf{Model} & \textbf{Domain} & \textbf{\makecell[rb]{Event\\recall}} & \textbf{Short} & \textbf{Noise} & \textbf{Constant} & \textbf{\makecell[rb]{Clean\\time flagged}} & \textbf{\makecell[rb]{Window\\precision}} \\
+\midrule
+\endfirsthead
+\multicolumn{9}{l}{\textit{Table \ref{tab:appendix} continued}}\\
+\toprule
+\textbf{Round} & \textbf{Model} & \textbf{Domain} & \textbf{\makecell[rb]{Event\\recall}} & \textbf{Short} & \textbf{Noise} & \textbf{Constant} & \textbf{\makecell[rb]{Clean\\time flagged}} & \textbf{\makecell[rb]{Window\\precision}} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Channel, 20 drives & BiLSTM & time & 0.509 & 0.07 & 0.58 & 0.87 & 1.00\% & 0.802 \\
+ & BiLSTM & frequency & 0.618 & 0.31 & 0.60 & 0.95 & 1.15\% & 0.791 \\
+ & RNN & time & 0.503 & 0.20 & 0.47 & 0.84 & 3.26\% & 0.457 \\
+ & RNN & frequency & 0.358 & 0.09 & 0.27 & 0.71 & 0.04\% & 0.952 \\
+ & Autoencoder & time & 0.594 & 0.40 & 0.71 & 0.67 & 1.60\% & 0.385 \\
+ & Autoencoder & frequency & 0.618 & 0.42 & 0.73 & 0.71 & 1.80\% & 0.447 \\
+ & OR ensemble & time & 0.679 & 0.44 & 0.73 & 0.87 & 2.58\% & 0.398 \\
+ & OR ensemble & frequency & 0.764 & 0.53 & 0.80 & 0.96 & 2.92\% & 0.442 \\
+\midrule
+Channel + long drives & BiLSTM & time & 0.770 & 0.47 & 0.95 & 0.89 & 0.99\% & 0.760 \\
+ & BiLSTM & frequency & 0.776 & 0.51 & 0.93 & 0.89 & 0.39\% & 0.797 \\
+ & RNN & time & 0.600 & 0.22 & 0.69 & 0.89 & 3.93\% & 0.285 \\
+ & RNN & frequency & 0.497 & 0.20 & 0.45 & 0.84 & 0.53\% & 0.650 \\
+ & Autoencoder & time & 0.412 & 0.27 & 0.60 & 0.36 & 0.44\% & 0.621 \\
+ & Autoencoder & frequency & 0.448 & 0.24 & 0.71 & 0.40 & 0.89\% & 0.450 \\
+ & OR ensemble & time & 0.788 & 0.51 & 0.96 & 0.89 & 1.40\% & 0.654 \\
+ & OR ensemble & frequency & 0.806 & 0.56 & 0.96 & 0.89 & 1.28\% & 0.551 \\
+\midrule
+1: multivariate & BiLSTM & time & 0.812 & 0.65 & 0.96 & 0.82 & 0.30\% & 0.842 \\
+ & BiLSTM & frequency & 0.885 & 0.71 & 0.98 & 0.96 & 0.18\% & 0.905 \\
+ & RNN & time & 0.812 & 0.49 & 1.00 & 0.95 & 12.13\% & 0.108 \\
+ & RNN & frequency & 0.782 & 0.69 & 1.00 & 0.65 & 5.80\% & 0.102 \\
+ & Autoencoder & time & 0.618 & 0.49 & 0.73 & 0.64 & 1.21\% & 0.506 \\
+ & Autoencoder & frequency & 0.673 & 0.47 & 0.73 & 0.82 & 2.58\% & 0.337 \\
+ & OR ensemble & time & 0.848 & 0.67 & 0.98 & 0.89 & 1.49\% & 0.537 \\
+ & OR ensemble & frequency & 0.903 & 0.71 & 1.00 & 1.00 & 2.74\% & 0.394 \\
+\midrule
+2: balanced & BiLSTM & time & 0.964 & 0.93 & 1.00 & 0.96 & 0.13\% & 0.936 \\
+ & BiLSTM & frequency & 0.945 & 0.84 & 1.00 & 1.00 & 0.49\% & 0.801 \\
+ & GRU & time & \textbf{0.970} & 0.93 & 1.00 & 0.98 & 0.16\% & 0.925 \\
+ & GRU & frequency & 0.964 & 0.89 & 1.00 & 1.00 & 1.02\% & 0.664 \\
+ & Vote (BiLSTM, GRU, AE 100 steps) & time & 0.939 & 0.85 & 1.00 & 0.96 & \textbf{0.03\%} & \textbf{0.985} \\
+ & Vote (BiLSTM, GRU, AE 100 steps) & frequency & 0.939 & 0.82 & 1.00 & 1.00 & 0.21\% & 0.900 \\
+\midrule
+3: AE redesign & AE, 100 steps & time & 0.642 & 0.47 & 0.78 & 0.67 & 1.16\% & 0.524 \\
+ & AE, 100 steps & frequency & 0.642 & 0.44 & 0.76 & 0.73 & 6.22\% & 0.179 \\
+ & AE, 100 steps, mirrored & time & 0.655 & 0.49 & 0.78 & 0.69 & 1.30\% & 0.498 \\
+ & AE, 100 steps, mirrored & frequency & 0.667 & 0.47 & 0.76 & 0.76 & 6.52\% & 0.176 \\
+ & AE, 50 steps & time & 0.612 & 0.49 & 0.76 & 0.58 & 1.48\% & 0.384 \\
+ & AE, 50 steps & frequency & 0.667 & 0.45 & 0.82 & 0.73 & 3.48\% & 0.245 \\
+ & AE, 50 steps, mirrored & time & 0.606 & 0.49 & 0.76 & 0.56 & 1.49\% & 0.376 \\
+ & AE, 50 steps, mirrored & frequency & 0.679 & 0.49 & 0.82 & 0.73 & 4.31\% & 0.212 \\
+\midrule
+4: specialists & BiLSTM $\times$ 11 & time & 0.964 & 0.89 & 1.00 & 1.00 & 2.76\% & 0.411 \\
+ & BiLSTM $\times$ 11 & frequency & 0.982 & 0.96 & 1.00 & 0.98 & 2.90\% & 0.396 \\
+ & GRU $\times$ 11 & time & 0.927 & 0.87 & 1.00 & 0.91 & 2.10\% & 0.475 \\
+ & GRU $\times$ 11 & frequency & 0.982 & 0.96 & 1.00 & 0.98 & 2.94\% & 0.390 \\
+ & AE $\times$ 11 & time & 0.636 & 0.51 & 0.80 & 0.60 & 0.77\% & 0.574 \\
+ & AE $\times$ 11 & frequency & 0.612 & 0.47 & 0.82 & 0.55 & 0.73\% & 0.594 \\
+ & Vote of specialists & time & 0.909 & 0.82 & 1.00 & 0.91 & 1.32\% & 0.583 \\
+ & Vote of specialists & frequency & 0.970 & 0.93 & 1.00 & 0.98 & 1.89\% & 0.496 \\
+\end{longtable}
+}
+
+\subsection{Live Fault Detection Results\owner{Rylan}}
+
+\subsection{Formal Verification Results\owner{Rylan}}
+
+\subsection{Analysis and Discussion\owner{Rylan}}
+
+\section{Conclusion and Future Work\owner{Sophie}}
+
+% \printbibliography
+
+\end{document}

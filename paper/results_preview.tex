@@ -1,0 +1,78 @@
+% Preview of every generated results figure and table. Compile from the paper directory.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\floatpagefraction}{0.8}
+\begin{document}
+\section*{Results figures and tables (preview)}
+
+\input{tables/t1_setup.tex}
+\input{tables/t2_localization.tex}
+\input{tables/t2b_shared_bias.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/f1_localization.pdf}
+\caption{UAV assistance lowers position RMSE in all 18 paired trials (runs dated 2026-10-11). The vertical scales differ between the two profiles.}
+\label{fig:localization}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/f2_trajectory.pdf}
+\caption{Path around a box that appears on the planned route (one run, seed 744). Positions are simulator truth; routes are as published.}
+\label{fig:trajectory}
+\end{figure}
+\FloatBarrier
+
+\input{tables/t3_detectors.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/f3_detectors.pdf}
+\caption{Event recall against clean time flagged for 46 detector configurations on 165 test faults, with default decision rules. The detector running live is not among the strongest.}
+\label{fig:detectors}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/f4_live_detector.pdf}
+\caption{Live detection of an injected wheel-speed scale fault (one run). Three consecutive flagged windows latch a fault hold; motion resumes after the detector clears.}
+\label{fig:live}
+\end{figure}
+\FloatBarrier
+
+\input{tables/t4_requirements.tex}
+\input{tables/t4b_supervisor.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/f5_requirements.pdf}
+\caption{Requirement verdicts over the 46 recordings of the 45-case test matrix, which predates the live detector.}
+\label{fig:requirements}
+\end{figure}
+\FloatBarrier
+
+\section*{New runs (2026-12-03, commit 5c33fa6)}
+
+\input{tables/t2c_reruns.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/f6_error_time.pdf}
+\caption{Position error over time on the drift route, seed 513. In the lower run the UAV-assisted error grows while UAV observations are withheld and recovers when they return.}
+\label{fig:errortime}
+\end{figure}
+
+\input{tables/t5_campaign.tex}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/f7_campaign.pdf}
+\caption{Live detection delay for each faulted run. The detector finds every +60\% wheel-speed fault within 5\,s and none of the smaller faults before the goal.}
+\label{fig:campaign}
+\end{figure}
+\end{document}
