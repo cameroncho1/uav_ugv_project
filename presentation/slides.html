@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motivation, challenge, conclusion</title>
+<style>
+
+:root { --navy:#1f4e79; --blue:#2e75b6; --alert:#c2501c; --body:#2d2d2d; --muted:#666; --rule:#d5d8dc; --stage-bg:#111; --slide-bg:#fff; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: Helvetica, Arial, sans-serif; color:var(--body); }
+h1 { position:absolute; left:96px; top:72px; right:96px; font-size:58px; line-height:1.15; color:var(--navy); letter-spacing:-.5px; }
+.cite { position:absolute; left:96px; right:96px; bottom:48px; font-size:25px; line-height:1.45; color:var(--muted); }
+.cite.two { bottom:36px; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+svg text { fill:var(--body); }
+.scene { position:absolute; left:96px; top:196px; width:1180px; height:776px; }
+.scene img { width:1180px; height:776px; max-height:none; display:block; }
+.scene svg { position:absolute; inset:0; width:1180px; height:776px; }
+.leader { stroke:#111; stroke-width:3; }
+.tagbox { fill:#fff; stroke:#111; stroke-width:2; }
+.tag { font-size:36px; font-weight:bold; }
+.facts { position:absolute; left:1340px; top:230px; width:500px; }
+.facts p { font-size:36px; line-height:1.35; margin-bottom:78px; }
+.facts b { display:block; font-size:62px; color:var(--navy); margin-bottom:8px; }
+.schematic { position:absolute; left:96px; top:230px; width:1180px; height:700px; }
+.rubble { fill:#4a4f57; }
+.rubble.faint { fill:#c9ccd1; }
+svg .rubble-label { fill:#fff; font-size:34px; font-weight:bold; }
+.goal { fill:none; stroke:#2d2d2d; stroke-width:6; }
+.goal-dot { fill:#2d2d2d; }
+.planned { fill:none; stroke:var(--blue); stroke-width:7; stroke-dasharray:18 14; }
+.actual { fill:none; stroke:var(--alert); stroke-width:8; }
+.ghost { fill:#fff; stroke:var(--blue); stroke-width:6; stroke-dasharray:12 9; }
+.robot { fill:var(--alert); }
+.gap { fill:none; stroke:#2d2d2d; stroke-width:4; }
+.hit { stroke:var(--alert); stroke-width:11; }
+svg text.big-label { font-size:36px; font-weight:bold; }
+svg text.small-label { font-size:33px; font-weight:bold; }
+svg text.planned-text { fill:var(--blue); }
+svg text.actual-text { fill:var(--alert); }
+sup { font-size:.6em; }
+.sideview { position:absolute; left:96px; top:220px; width:1728px; height:740px; }
+.air-view { fill:#2e75b6; fill-opacity:.12; stroke:#2e75b6; stroke-width:3; }
+.hidden-zone { fill:#4a4f57; fill-opacity:.16; }
+.ground-view { fill:#c2501c; fill-opacity:.2; stroke:#c2501c; stroke-width:3; }
+.floor { stroke:#2d2d2d; stroke-width:4; }
+.pile { fill:#4a4f57; }
+.flag { fill:none; stroke:#2d2d2d; stroke-width:7; }
+.ugv { fill:var(--alert); }
+.wheel { fill:#2d2d2d; }
+.uav { fill:none; stroke:var(--blue); stroke-width:10; stroke-linejoin:round; }
+.rotor { stroke:var(--blue); stroke-width:8; stroke-linecap:round; }
+.bullets { position:absolute; left:96px; top:236px; width:730px; padding-left:34px; }
+.bullets li { font-size:40px; line-height:1.3; margin-bottom:26px; }
+.bullets li::marker { color:var(--navy); }
+.sideview { left:880px; top:330px; width:990px; height:424px; overflow:visible; }
+.sideview text.big-label { font-size:50px; }
+.bullets h2 { font-size:42px; color:var(--navy); margin:0 0 10px -34px; }
+.bullets ul { margin-bottom:34px; }
+.bullets ul li { margin-bottom:6px; }
+.bullets { width:780px; top:226px; }
+.takeaways { top:320px; }
+.kicker { position:absolute; left:96px; top:242px; font-size:34px; color:var(--muted); }
+.takeaways h2 { font-size:40px; line-height:1.25; min-height:104px; margin-bottom:20px; }
+.slide:first-child { background:var(--navy); }
+.slide:first-child h1 { top:250px; left:140px; right:220px; font-size:88px; line-height:1.18; color:#fff; }
+.title-meta { position:absolute; left:140px; right:140px; top:680px; }
+.title-meta p { font-size:36px; line-height:1.6; color:#fff; }
+.title-meta .course { color:#cfe0f2; margin-bottom:14px; }
+.summary { position:absolute; left:96px; right:140px; top:200px; }
+.summary h2 { font-size:42px; color:var(--navy); margin-bottom:14px; }
+.summary ul { padding-left:36px; margin-bottom:38px; }
+.summary li { font-size:40px; line-height:1.32; margin-bottom:12px; }
+.bullets { top:214px; width:790px; }
+.bullets h2 { font-size:36px; margin:0 0 6px -34px; }
+.bullets ul { margin-bottom:18px; }
+.bullets ul li { font-size:33px; line-height:1.24; margin-bottom:6px; }
+.summary { top:188px; right:96px; }
+.summary h2 { font-size:38px; margin-bottom:10px; }
+.summary ul { margin-bottom:24px; }
+.summary li { font-size:35px; line-height:1.28; margin-bottom:12px; }
+.summary li b { color:var(--navy); }
+sub { font-size:.65em; }
+svg text.note { font-size:36px; }
+.grid { stroke:#e6e8eb; stroke-width:2; }
+.axis { stroke:#999; stroke-width:2; }
+svg text.tick { font-size:28px; fill:var(--muted); }
+svg text.axis-title { font-size:32px; fill:var(--muted); }
+.line { fill:none; stroke-width:6; stroke-linejoin:round; }
+.line.before { stroke:var(--alert); }
+.line.after { stroke:var(--blue); }
+svg text.label { font-size:44px; font-weight:bold; }
+svg .before-key { fill:var(--alert); }
+svg .after-key { fill:var(--blue); }
+svg text.note { font-size:38px; }
+svg .strong { font-weight:bold; }
+.takeaways { position:absolute; left:96px; right:96px; top:330px; display:grid; grid-template-columns:repeat(3,1fr); gap:80px; }
+.takeaways b { display:block; font-size:132px; line-height:1; color:var(--navy); margin-bottom:26px; }
+.takeaways p { font-size:40px; line-height:1.35; max-width:500px; }
+.limit { position:absolute; left:96px; right:96px; top:820px; padding-top:44px; border-top:2px solid var(--rule); font-size:40px; }
+.notes { display:none; position:fixed; left:0; right:0; bottom:0; z-index:2000; background:#fffbe9; border-top:3px solid var(--navy); padding:18px 28px; font-size:19px; line-height:1.5; max-height:40vh; overflow:auto; }
+.notes.show { display:block; }
+@media print { .notes { display:none !important; } }
+
+/* ===========================================
+   FIXED 16:9 STAGE: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   Slides are authored at 1920×1080 and scaled as a whole.
+   =========================================== */
+
+/* 1. Lock the browser viewport */
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 2. Full-window deck viewport */
+.deck-viewport {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--stage-bg, #000);
+}
+
+/* 3. Fixed 16:9 design canvas.
+   JavaScript sets transform: translate(...) scale(...). */
+.deck-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    transform-origin: 0 0;
+    background: var(--slide-bg, #fff);
+}
+
+/* 4. Slides stack inside the fixed stage.
+   Content must be laid out at 1920×1080, not reflowed per device. */
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    background: var(--slide-bg, #fff);
+}
+
+.slide.active,
+.slide.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* 5. Keep media inside authored slide bounds */
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* 6. Presentation chrome stays outside the slide design system */
+.deck-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* 7. Print one fixed-size slide per page */
+@media print {
+    html,
+    body {
+        width: 1920px;
+        height: auto;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-viewport {
+        position: static;
+        overflow: visible;
+        background: #fff;
+    }
+
+    .deck-stage {
+        position: static;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        background: none;
+    }
+
+    .slide {
+        position: relative;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 1920px;
+        height: 1080px;
+        break-after: page;
+        page-break-after: always;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+        page-break-after: auto;
+    }
+
+    .deck-controls {
+        display: none !important;
+    }
+}
+
+/* 8. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+}
+
+.deck-stage, .deck-stage * { transition:none !important; }
+
+/* === TEAM TEMPLATE THEME === */
+:root { --navy:#000; --blue:#169c9a; --alert:#e15c3d; --body:#000; --muted:#444; --slide-bg:#fff; --stage-bg:#111; }
+body, svg text { font-family:'NHG','Neue Haas Grotesk Text Pro','Helvetica Neue',Arial,sans-serif; }
+h1 { color:#000; letter-spacing:-1px; }
+.deco { position:absolute; left:0; top:0; width:1920px; height:1080px; max-width:none; max-height:none; pointer-events:none; }
+.deco .l { fill:none; stroke:#000; stroke-width:2; }
+.deco .d { fill:#000; }
+.slide:first-child { background:#fff; }
+.slide:first-child h1 { top:200px; left:115px; right:560px; font-size:92px; line-height:1.1; color:#000; }
+.title-meta { left:115px; top:700px; right:260px; }
+.title-meta p, .title-meta .course { color:#000; font-size:34px; line-height:1.5; }
+.bullets h2 { color:#000; }
+.bullets li::marker { color:#000; }
+.air-view { fill:#000; fill-opacity:.03; stroke:#000; stroke-width:3; stroke-dasharray:12 10; }
+.hidden-zone { fill:#000; fill-opacity:.1; }
+.ground-view { fill:#e15c3d; fill-opacity:.18; stroke:#e15c3d; }
+.pile, .wheel, .ugv { fill:#000; }
+.uav, .rotor, .flag, .floor { stroke:#000; }
+svg text.planned-text { fill:#000; }
+.row-box { position:absolute; left:96px; width:430px; border:2px solid #000; display:flex; align-items:center; justify-content:center; text-align:center; font-size:40px; font-weight:700; padding:0 20px; }
+.row-link { position:absolute; left:526px; width:96px; height:2px; background:#000; }
+.row-link::after { content:""; position:absolute; right:-8px; top:-7px; width:16px; height:16px; border-radius:50%; background:#000; }
+.row-text { position:absolute; left:660px; right:80px; display:flex; align-items:center; }
+.row-text ul { padding-left:30px; }
+.row-text li { font-size:33px; line-height:1.28; margin-bottom:12px; }
+.row-text li:last-child { margin-bottom:0; }
+</style>
+<link rel="stylesheet" href="theme-font.css">
+</head>
+<body>
+<div class="deck-viewport"><main class="deck-stage" id="deckStage">
+<section class="slide active" data-notes="This is our CSCI 513 project, Efficient and Fault Tolerant UGV Pathfinding with UAV Assistance.">
+  <svg class="deco" viewBox="0 0 1920 1080" aria-hidden="true"><circle cx="1220" cy="540" r="539" class="l"/><circle cx="1759" cy="540" r="31" class="d"/><path d="M1660,232 H1920 M0,962 H878" class="l"/></svg>
+  <h1>Efficient and Fault Tolerant UGV Pathfinding with UAV Assistance</h1>
+  <div class="title-meta">
+    <p class="course">CSCI 513: Autonomous Cyber-Physical Systems · Class Project</p>
+    <p>Ethan Palosh · Rylan Wade · Jeremy Yin · Sophie Siemsgluess · Cameron Cho</p>
+  </div>
+</section>
+<section class="slide" data-notes="Our setting is search and rescue in a damaged area where the map is incomplete. We consider a team of two vehicles, an unmanned ground vehicle that does the work on the ground and an unmanned aerial vehicle that flies above it. The team matters because it can keep rescuers out of unstable or hazardous places, but only while the ground vehicle stays operational. A collision or a stuck vehicle ends its part of the mission. The problem is hard for two reasons. First, the ground vehicle&#x27;s line of sight is occluded, so it cannot tell whether a route is feasible until it has observed it. Second, its own state is uncertain. Satellite positioning has error and can drop out, wheels slip, and a faulty sensor can keep reporting values.">
+  <svg class="deco" viewBox="0 0 1920 1080" aria-hidden="true"><circle cx="100" cy="176" r="3.5" class="d"/><circle cx="124" cy="176" r="3.5" class="d"/><circle cx="148" cy="176" r="3.5" class="d"/><circle cx="172" cy="176" r="3.5" class="d"/><path d="M1790,250 H1884 V820 M950,780 V820 H1884" class="l"/><path d="M980,900 H1810" class="l"/><circle cx="1822" cy="900" r="15" class="d"/></svg>
+  <h1>Motivation: UAV-UGV teams for search and rescue</h1>
+  <svg class="sideview" viewBox="0 0 1728 740" role="img" aria-label="Side view schematic: rubble hides a blocked route from a ground robot, while a drone above can see the whole area.">
+    <path d="M864,110 L300,640 L1700,640 Z" class="air-view"/>
+    <path d="M690,420 L1700,125 L1700,640 L850,640 Z" class="hidden-zone"/>
+    <path d="M225,556 L690,420 L650,640 Z" class="ground-view"/>
+    <path d="M20,641 H1710" class="floor"/>
+    <path d="M620,640 L655,520 L690,420 L760,470 L795,540 L865,640 Z" class="pile"/>
+    <rect x="1270" y="430" width="70" height="210" class="pile"/>
+    <path d="M1590,640 V500 L1680,530 L1590,560" class="flag"/>
+    <rect x="100" y="560" width="140" height="50" rx="8" class="ugv"/>
+    <rect x="200" y="540" width="34" height="24" class="ugv"/>
+    <circle cx="128" cy="618" r="22" class="wheel"/><circle cx="212" cy="618" r="22" class="wheel"/>
+    <path d="M794,80 H934 M834,80 L850,108 H878 L894,80" class="uav"/>
+    <path d="M760,68 H828 M900,68 H968" class="rotor"/>
+    <text x="990" y="86" class="big-label planned-text">UAV overhead view</text>
+    <text x="170" y="700" text-anchor="middle" class="big-label">UGV</text>
+    <text x="742" y="700" text-anchor="middle" class="big-label">Rubble</text>
+    <text x="1305" y="700" text-anchor="middle" class="big-label">Blocked route</text>
+    <text x="1625" y="700" text-anchor="middle" class="big-label">Goal</text>
+    <text x="1040" y="450" text-anchor="middle" class="big-label">Occluded from</text>
+    <text x="1040" y="510" text-anchor="middle" class="big-label">the UGV</text>
+  </svg>
+  <div class="bullets">
+    <h2>Setting</h2>
+    <ul>
+      <li>Search and rescue in damaged, partially mapped environments</li>
+      <li>An unmanned ground vehicle (UGV) teamed with an aerial vehicle (UAV)</li>
+    </ul>
+    <h2>Why it matters</h2>
+    <ul>
+      <li>Reduces rescuer exposure to unstable or hazardous areas</li>
+      <li>A collision or entrapment ends the UGV's part of the mission</li>
+    </ul>
+    <h2>Why it is hard</h2>
+    <ul>
+      <li>Occlusion limits line of sight, so route feasibility is unknown until observed</li>
+      <li>GNSS error, wheel slip and sensor faults make the UGV's state uncertain</li>
+    </ul>
+  </div>
+  <p class="cite">Schematic, not data. UAV-UGV teams and search and rescue: De Silva and Katupitiya, <i>Sensors</i>, 2024.</p>
+</section>
+<section class="slide" data-notes="Our biggest challenge appeared when we fed the UAV&#x27;s PX4 pose into the ground vehicle&#x27;s filter. Position RMSE rose from 0.97 meters without the UAV to 1.17 meters with it, and the true position never fell inside the 95 percent covariance ellipse. Against simulator truth we measured a 17.9 degree heading bias, caused by a magnetometer mismatch in that PX4 revision. Our covariance propagation assumes zero-mean errors, so a constant bias never shows up in it. After moving to the upstream fix, heading error fell below one degree and RMSE with the UAV fell to 0.14 meters.">
+  <svg class="deco" viewBox="0 0 1920 1080" aria-hidden="true"><circle cx="100" cy="176" r="3.5" class="d"/><circle cx="124" cy="176" r="3.5" class="d"/><circle cx="148" cy="176" r="3.5" class="d"/><circle cx="172" cy="176" r="3.5" class="d"/><circle cx="1862" cy="88" r="13" class="l"/><circle cx="1862" cy="124" r="13" class="l"/></svg>
+  <h1>Biggest challenge: an unmodeled UAV heading bias</h1>
+<svg class="full" viewBox="0 0 1920 1080" role="img" aria-label="Drone heading error over 20 seconds: about 18 degrees before the PX4 fix and under 1 degree after.">
+  <text x="96" y="232" class="axis-title">UAV heading error relative to simulator truth</text>
+  <line x1="190" x2="1790" y1="850.0" y2="850.0" class="axis"/><text x="166" y="860.0" text-anchor="end" class="tick">0°</text><line x1="190" x2="1790" y1="705.0" y2="705.0" class="grid"/><text x="166" y="715.0" text-anchor="end" class="tick">5°</text><line x1="190" x2="1790" y1="560.0" y2="560.0" class="grid"/><text x="166" y="570.0" text-anchor="end" class="tick">10°</text><line x1="190" x2="1790" y1="415.0" y2="415.0" class="grid"/><text x="166" y="425.0" text-anchor="end" class="tick">15°</text><line x1="190" x2="1790" y1="270.0" y2="270.0" class="grid"/><text x="166" y="280.0" text-anchor="end" class="tick">20°</text><text x="190.0" y="896" text-anchor="middle" class="tick">0 s</text><text x="590.0" y="896" text-anchor="middle" class="tick">5 s</text><text x="990.0" y="896" text-anchor="middle" class="tick">10 s</text><text x="1390.0" y="896" text-anchor="middle" class="tick">15 s</text><text x="1790.0" y="896" text-anchor="middle" class="tick">20 s</text>
+  <path d="M190.0,319.8 L194.8,319.8 L199.9,320.0 L202.8,320.0 L206.6,320.2 L211.1,320.3 L216.2,320.4 L220.1,320.5 L224.2,320.6 L228.7,320.7 L233.2,320.8 L237.7,320.8 L242.8,320.7 L247.6,320.7 L252.7,320.6 L256.9,320.5 L262.6,320.4 L269.0,320.3 L275.4,320.3 L281.8,320.2 L287.3,320.1 L293.4,320.1 L299.4,320.0 L305.2,320.0 L310.6,320.0 L316.1,320.0 L322.5,320.2 L328.6,320.4 L335.0,320.5 L341.4,320.7 L347.4,320.9 L353.8,321.1 L359.9,321.3 L366.0,321.6 L371.8,321.9 L377.8,322.0 L383.9,322.2 L389.7,322.2 L395.8,322.2 L402.2,322.0 L408.2,321.8 L414.6,321.6 L421.0,321.4 L427.4,321.2 L432.9,321.1 L439.0,320.9 L445.4,320.7 L451.8,320.6 L457.5,320.5 L463.0,320.3 L469.0,320.2 L475.4,320.0 L481.2,319.9 L487.6,319.9 L493.7,320.0 L499.8,320.0 L505.8,320.1 L511.9,320.1 L518.0,320.2 L524.4,320.2 L529.8,320.3 L535.9,320.3 L541.4,320.4 L547.4,320.5 L553.5,320.5 L559.6,320.5 L565.0,320.5 L571.4,320.5 L577.5,320.4 L583.3,320.4 L588.7,320.4 L594.8,320.4 L600.6,320.3 L606.6,320.3 L612.4,320.3 L618.5,320.3 L624.9,320.3 L630.6,320.3 L637.4,320.3 L641.8,320.4 L648.2,320.5 L653.0,320.5 L658.5,320.6 L663.9,320.8 L670.3,320.9 L676.4,321.1 L682.5,321.1 L687.0,321.1 L692.1,321.1 L698.2,321.2 L704.6,321.3 L710.6,321.4 L716.4,321.5 L722.5,321.7 L727.9,321.8 L733.4,321.9 L739.4,322.1 L745.8,322.4 L752.2,322.7 L758.6,322.9 L764.7,323.2 L770.8,323.5 L776.9,323.9 L783.3,324.4 L789.7,324.8 L795.4,325.1 L801.2,325.3 L807.3,325.4 L813.7,325.4 L819.4,325.2 L825.2,325.0 L831.6,324.8 L838.0,324.5 L844.4,324.3 L850.8,324.2 L856.9,324.2 L863.0,324.2 L869.0,324.2 L875.4,324.2 L881.5,324.2 L887.6,324.2 L893.7,324.2 L899.4,324.3 L905.5,324.3 L911.3,324.4 L917.7,324.3 L923.4,324.3 L929.8,324.1 L935.6,324.0 L942.0,323.9 L948.1,323.8 L954.8,323.7 L960.9,323.7 L967.3,323.6 L973.7,323.6 L979.4,323.5 L985.8,323.6 L992.2,323.7 L998.6,323.9 L1004.7,324.1 L1011.1,324.5 L1017.2,324.9 L1023.6,325.2 L1030.0,325.4 L1036.4,325.5 L1042.8,325.5 L1049.2,325.6 L1055.0,325.6 L1061.0,325.7 L1067.4,325.9 L1072.2,326.0 L1077.4,326.1 L1082.8,326.3 L1087.9,326.4 L1094.3,326.5 L1099.8,326.6 L1105.8,326.7 L1111.6,326.8 L1116.4,326.9 L1121.8,327.0 L1127.6,327.2 L1134.0,327.4 L1140.1,327.6 L1145.8,327.9 L1151.0,328.1 L1156.4,328.4 L1160.9,328.6 L1167.3,328.9 L1173.0,329.2 L1178.2,329.3 L1184.2,329.4 L1190.3,329.4 L1196.4,329.4 L1202.5,329.3 L1207.9,329.3 L1213.0,329.3 L1219.4,329.3 L1224.9,329.4 L1231.0,329.5 L1237.4,329.7 L1243.1,330.0 L1249.5,330.3 L1255.9,330.6 L1262.0,330.8 L1268.1,331.0 L1273.5,331.1 L1279.3,331.2 L1284.1,331.3 L1289.5,331.5 L1294.3,331.6 L1299.4,331.9 L1304.2,332.1 L1310.6,332.5 L1316.7,332.9 L1323.1,333.3 L1327.6,333.5 L1334.0,333.6 L1339.8,333.6 L1345.8,333.5 L1351.6,333.3 L1358.0,333.1 L1363.4,332.9 L1369.8,332.7 L1375.6,332.6 L1381.4,332.6 L1387.8,332.5 L1393.8,332.6 L1399.9,332.7 L1405.0,332.9 L1411.4,333.2 L1416.6,333.5 L1421.4,333.7 L1427.4,334.1 L1433.5,334.3 L1439.3,334.5 L1444.4,334.6 L1450.2,334.8 L1455.6,335.0 L1461.0,335.2 L1466.5,335.4 L1472.2,335.7 L1478.3,336.0 L1484.1,336.4 L1489.8,336.6 L1496.6,336.9 L1502.6,337.2 L1508.4,337.4 L1514.2,337.8 L1520.2,338.2 L1525.0,338.6 L1530.5,339.1 L1536.6,339.8 L1542.0,340.5 L1546.5,340.9 L1551.6,341.5 L1555.4,341.9 L1561.8,342.6 L1567.6,343.3 L1572.1,343.8 L1575.3,344.2 L1580.7,344.8 L1586.2,345.4 L1591.0,346.1 L1597.0,346.9 L1601.5,347.5 L1606.3,348.1 L1610.5,348.6 L1615.6,349.3 L1620.7,350.0 L1625.5,350.8 L1631.6,351.7 L1637.0,352.4 L1642.2,353.0 L1646.0,353.4 L1650.2,353.7 L1655.0,354.1 L1660.1,354.4 L1665.5,354.6 L1671.3,354.8 L1677.0,355.0 L1683.1,355.2 L1689.2,355.7 L1695.3,356.2 L1701.4,356.8 L1706.8,357.5 L1712.6,358.1 L1718.3,358.7 L1724.1,359.1 L1730.5,359.3 L1736.6,359.5 L1742.6,359.5 L1748.7,359.3 L1754.8,359.1 L1760.6,358.7 L1767.0,358.2 L1773.0,357.8 L1779.1,357.4 L1785.5,357.1" class="line before"><title>Before fix</title></path>
+  <path d="M190.0,826.3 L196.4,826.3 L202.8,826.4 L209.2,826.4 L215.6,826.4 L222.0,826.3 L228.4,826.2 L234.5,826.0 L240.9,825.9 L247.3,825.8 L253.7,825.8 L260.1,825.8 L266.2,825.9 L272.6,826.0 L279.0,826.0 L285.4,826.1 L291.8,826.2 L298.2,826.3 L304.6,826.3 L311.0,826.3 L317.4,826.2 L323.8,826.1 L330.2,826.0 L336.6,826.0 L343.0,826.0 L349.4,826.2 L355.8,826.3 L362.2,826.4 L368.6,826.4 L374.6,826.5 L381.0,826.5 L387.4,826.6 L393.8,826.6 L400.2,826.6 L406.6,826.5 L413.0,826.4 L419.1,826.4 L425.5,826.3 L431.9,826.3 L438.3,826.2 L444.7,826.2 L451.1,826.2 L457.5,826.2 L463.9,826.2 L470.3,826.3 L476.7,826.3 L483.1,826.3 L489.5,826.3 L495.9,826.4 L502.3,826.4 L508.7,826.4 L515.1,826.4 L521.5,826.3 L527.9,826.3 L534.3,826.2 L540.7,826.1 L547.1,826.1 L553.5,826.2 L559.9,826.2 L566.3,826.3 L572.7,826.4 L579.1,826.4 L585.5,826.5 L591.9,826.5 L598.3,826.6 L604.7,826.6 L611.1,826.5 L617.5,826.5 L623.9,826.5 L630.3,826.5 L636.7,826.5 L643.1,826.5 L649.5,826.4 L655.9,826.3 L662.3,826.2 L668.7,826.2 L674.8,826.3 L681.2,826.4 L687.6,826.5 L694.0,826.6 L700.4,826.7 L706.8,826.7 L713.2,826.8 L719.6,826.8 L726.0,826.8 L732.4,826.8 L738.2,826.8 L744.6,826.9 L751.0,827.0 L757.4,827.0 L763.8,826.9 L770.2,826.9 L776.6,826.9 L782.6,826.9 L789.0,826.8 L795.4,826.7 L801.8,826.6 L808.2,826.5 L814.6,826.5 L821.0,826.5 L827.4,826.4 L833.8,826.4 L840.2,826.4 L846.3,826.3 L852.7,826.3 L859.1,826.2 L865.5,826.2 L871.9,826.2 L878.3,826.2 L884.7,826.4 L891.1,826.4 L897.5,826.4 L903.9,826.5 L910.3,826.5 L916.7,826.6 L923.1,826.6 L929.5,826.6 L935.9,826.6 L942.0,826.6 L948.4,826.7 L954.5,826.8 L960.9,826.8 L967.3,826.9 L973.7,826.9 L980.1,826.9 L985.8,826.9 L992.2,826.9 L998.6,826.9 L1004.7,826.8 L1011.1,826.8 L1017.5,826.7 L1023.9,826.7 L1030.3,826.7 L1036.7,826.7 L1042.8,826.7 L1049.2,826.6 L1055.6,826.6 L1062.0,826.5 L1068.4,826.5 L1074.8,826.5 L1081.2,826.5 L1087.6,826.5 L1094.0,826.4 L1100.4,826.4 L1106.8,826.4 L1113.2,826.4 L1119.6,826.5 L1126.0,826.5 L1132.1,826.6 L1138.5,826.6 L1144.6,826.7 L1151.0,826.7 L1157.4,826.8 L1163.4,826.9 L1169.8,826.9 L1176.2,826.9 L1182.3,826.9 L1188.7,827.0 L1194.8,827.1 L1201.2,827.1 L1207.3,827.1 L1213.4,827.0 L1219.4,827.0 L1225.8,826.9 L1232.2,826.9 L1238.3,826.9 L1244.7,826.9 L1250.5,827.0 L1256.2,827.1 L1262.6,827.1 L1268.4,827.2 L1273.8,827.3 L1280.2,827.4 L1286.3,827.4 L1292.7,827.6 L1298.2,827.7 L1304.6,827.7 L1310.3,827.6 L1316.4,827.6 L1322.8,827.5 L1328.2,827.5 L1334.6,827.5 L1341.0,827.4 L1346.8,827.3 L1353.2,827.3 L1359.0,827.2 L1365.0,827.2 L1371.1,827.2 L1376.9,827.2 L1383.3,827.2 L1389.0,827.2 L1395.1,827.1 L1401.8,827.1 L1407.9,827.1 L1414.0,827.0 L1419.8,827.0 L1426.2,827.1 L1432.6,827.1 L1438.6,827.0 L1444.4,827.0 L1450.5,827.0 L1456.9,826.9 L1463.0,826.8 L1469.4,826.8 L1475.8,826.9 L1482.2,827.0 L1488.2,827.1 L1494.6,827.2 L1500.7,827.3 L1507.1,827.3 L1512.9,827.3 L1519.0,827.2 L1525.4,827.1 L1530.8,827.0 L1536.9,826.9 L1543.0,826.8 L1548.7,826.7 L1554.5,826.5 L1560.9,826.4 L1567.3,826.3 L1573.0,826.3 L1579.1,826.2 L1585.2,826.1 L1591.0,826.0 L1597.4,826.0 L1603.8,826.0 L1610.2,826.0 L1616.9,826.1 L1623.3,826.1 L1629.7,826.1 L1635.8,826.2 L1641.8,826.2 L1647.9,826.1 L1654.0,826.0 L1660.1,825.9 L1665.8,825.9 L1672.2,825.9 L1678.3,825.9 L1684.4,825.8 L1690.5,825.8 L1696.9,825.8 L1703.3,825.9 L1709.4,826.0 L1715.4,826.1 L1721.8,826.2 L1727.9,826.2 L1733.7,826.2 L1740.1,826.2 L1746.2,826.1 L1752.2,826.1 L1758.3,826.0 L1764.4,826.0 L1770.8,826.0 L1776.2,826.0 L1782.0,826.0 L1788.1,826.0" class="line after"><title>After fix</title></path>
+  <text x="222.0" y="397.6" class="label"><tspan class="before-key">■</tspan> Before fix: 17.9° mean heading bias</text>
+  <text x="222.0" y="461.4" class="note">UGV position RMSE: <tspan class="strong">1.17 m with UAV</tspan>, 0.97 m baseline</text>
+  <text x="222.0" y="525.2" class="note">95% ellipse coverage <tspan class="strong">0%</tspan>; mean planar NEES 24.8 (consistent: about 2)</text>
+  <text x="222.0" y="635.4" class="label"><tspan class="after-key">■</tspan> After fix: 0.81° mean heading error</text>
+  <text x="222.0" y="699.2" class="note">UGV position RMSE: <tspan class="strong">0.14 m with UAV</tspan>, 0.98 m baseline</text>
+  <text x="222.0" y="763.0" class="note">95% ellipse coverage 100%; mean planar NEES 0.64 (conservative)</text>
+</svg>
+
+  <p class="cite two">C = J C<sub>UAV</sub> Jᵀ + R C<sub>r</sub> Rᵀ assumes zero-mean errors, so a constant heading bias never enters the covariance.<br>Cause: magnetometer mismatch in our PX4 revision. Fix: upstream PX4-Autopilot PR #28877 and a check that rejects legacy settings.<br>Separate simulation runs, seed 513, GPS off from start, UAV hovering.</p>
+</section>
+<section class="slide" data-notes="We contribute cooperative localization that carries UAV uncertainty into the ground vehicle estimate, an online learned fault detector, and a supervisor whose finite model satisfies all 11 checked properties. These results come from simulation, and the model check does not cover timing or collisions. Our main takeaway is that the assumptions behind an uncertainty estimate need to be validated against measurements.">
+  <svg class="deco" viewBox="0 0 1920 1080" aria-hidden="true"><circle cx="100" cy="176" r="3.5" class="d"/><circle cx="124" cy="176" r="3.5" class="d"/><circle cx="148" cy="176" r="3.5" class="d"/><circle cx="172" cy="176" r="3.5" class="d"/><circle cx="1690" cy="64" r="3" class="d"/><circle cx="1720" cy="64" r="3" class="d"/><circle cx="1750" cy="64" r="3" class="d"/><circle cx="1780" cy="64" r="3" class="d"/><circle cx="1810" cy="64" r="3" class="d"/><circle cx="1840" cy="64" r="3" class="d"/><circle cx="1690" cy="94" r="3" class="d"/><circle cx="1720" cy="94" r="3" class="d"/><circle cx="1750" cy="94" r="3" class="d"/><circle cx="1780" cy="94" r="3" class="d"/><circle cx="1810" cy="94" r="3" class="d"/><circle cx="1840" cy="94" r="3" class="d"/><circle cx="1690" cy="124" r="3" class="d"/><circle cx="1720" cy="124" r="3" class="d"/><circle cx="1750" cy="124" r="3" class="d"/><circle cx="1780" cy="124" r="3" class="d"/><circle cx="1810" cy="124" r="3" class="d"/><circle cx="1840" cy="124" r="3" class="d"/></svg>
+  <h1>Conclusion</h1>
+  <div class="row-box" style="top:367px;height:130px">Main contributions</div>
+  <div class="row-link" style="top:432px"></div>
+  <div class="row-text" style="top:212px;height:440px"><ul><li><b>Cooperative localization:</b> UAV-derived UGV position fused in an EKF with propagated UAV and relative-measurement covariance. Lower error in all 18 paired drift-route and camera trials</li><li><b>Online fault detection:</b> time-domain BiLSTM with 3-window persistence. In one run, a fault hold began 3.5 s (sim time) after a +60% wheel-speed fault</li><li><b>Checked decision logic:</b> explicit-state exploration of the supervisor model. 11 properties hold over 92 states and 7,120 transitions; 9 of 9 unsafe mutations rejected</li></ul></div>
+  <div class="row-box" style="top:690px;height:130px">Limits</div>
+  <div class="row-link" style="top:755px"></div>
+  <div class="row-text" style="top:680px;height:150px"><ul><li>Simulation only. Deployed detector offline event recall is 0.509. The model check excludes timing, braking and collisions</li></ul></div>
+  <div class="row-box" style="top:870px;height:130px">Key takeaway</div>
+  <div class="row-link" style="top:935px"></div>
+  <div class="row-text" style="top:860px;height:150px"><ul><li>Validate covariance assumptions against measurements: our filter reported high confidence while wrong</li></ul></div>
+</section>
+</main></div>
+<div class="notes" id="notes"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')], stage=document.getElementById('deckStage'), notes=document.getElementById('notes');
+let cur=0;
+function show(i){ cur=Math.max(0,Math.min(i,slides.length-1)); slides.forEach((s,n)=>s.classList.toggle('active',n===cur)); notes.textContent=slides[cur].dataset.notes; }
+function fit(){ if(location.search==='?export'){ stage.style.transform='none'; return; } const f=Math.min(innerWidth/1920,innerHeight/1080); stage.style.transform=`translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`; }
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{
+  if(e.target.isContentEditable){ if(e.key==='Escape') toggleEdit(); return; }
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); show(cur+1); }
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); show(cur-1); }
+  else if(e.key==='n'||e.key==='N') notes.classList.toggle('show');
+  else if(e.key==='e'||e.key==='E'){ e.preventDefault(); toggleEdit(); }
+});
+function toggleEdit(){ const els=document.querySelectorAll('h1,.row-box,.row-text li,.title-meta p,.summary li,.bullets li,.facts p,.cite,.takeaways p,.limit'); const on=!els[0].isContentEditable; els.forEach(el=>el.contentEditable=on); if(!on) document.activeElement.blur(); }
+let x0=null;
+addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+addEventListener('touchend',e=>{ const d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>50) show(cur+(d<0?1:-1)); });
+document.querySelector('.deck-viewport').addEventListener('click',e=>{ if(!e.target.isContentEditable) show(cur+(e.clientX<innerWidth/3?-1:1)); });
+fit(); show((parseInt(location.hash.slice(1))||1)-1);
+addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));
+</script>
+</body>
+</html>

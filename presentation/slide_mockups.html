@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide mockups: motivation, challenge, conclusion</title>
+<style>
+  :root { --ink:#14171c; --soft:#4d545e; --line:#d9dce1; --blue:#2a78d6; --gray:#8b919a; --warn:#c2501c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#e9ebee; color:var(--ink); font-family:"Segoe UI",system-ui,sans-serif; padding:24px 16px; }
+  .block { width:1280px; margin:0 auto 40px; }
+  .slide { position:relative; width:1280px; height:720px; background:#fff; overflow:hidden; box-shadow:0 2px 14px rgba(0,0,0,.12); }
+  h1 { position:absolute; left:64px; top:48px; font-size:44px; font-weight:600; }
+  .foot { position:absolute; left:64px; bottom:28px; font-size:19px; color:var(--soft); }
+  .abs { position:absolute; }
+  svg text { font-family:"Segoe UI",system-ui,sans-serif; fill:var(--ink); }
+  .notes { background:#fff; border-left:4px solid var(--blue); margin-top:12px; padding:16px 22px; font-size:19px; line-height:1.55; }
+  .notes b { display:block; font-size:14px; color:var(--soft); margin-bottom:6px; }
+
+  /* motivation */
+  .risks { left:790px; top:200px; width:430px; list-style:none; }
+  .risks li { font-size:31px; padding:30px 0; border-bottom:1px solid var(--line); }
+  .risks li:last-child { border-bottom:0; }
+
+  /* challenge */
+  .side { left:850px; top:160px; width:370px; }
+  .big { font-size:96px; font-weight:600; line-height:1; }
+  .side p { font-size:24px; line-height:1.4; margin-top:10px; }
+  .side h2 { font-size:19px; color:var(--soft); font-weight:600; margin-top:34px; }
+  .side h2 + p { margin-top:4px; }
+
+  /* conclusion */
+  .contrib { left:64px; top:150px; width:1152px; list-style:none; }
+  .contrib li { display:flex; gap:28px; align-items:baseline; padding:24px 0; border-bottom:1px solid var(--line); }
+  .contrib .n { font-size:36px; color:var(--blue); font-weight:600; width:30px; }
+  .contrib strong { display:block; font-size:33px; font-weight:600; }
+  .contrib span.sub { display:block; font-size:24px; color:var(--soft); margin-top:4px; }
+  .learned { left:64px; right:64px; bottom:56px; background:#eef4fc; padding:26px 32px; }
+  .learned small { display:block; font-size:19px; color:var(--soft); font-weight:600; }
+  .learned div { font-size:31px; margin-top:4px; }
+</style>
+</head>
+<body>
+
+<!-- 1. MOTIVATION -->
+<section class="block">
+  <div class="slide">
+    <h1>Driving to a goal with unreliable sensors</h1>
+    <svg class="abs" style="left:64px;top:130px" width="660" height="520" viewBox="0 0 660 520" role="img"
+         aria-label="Scale drawing: a 1 meter robot in a 2 meter opening, with a 1.5 meter GPS noise circle">
+      <!-- 140 px = 1 m -->
+      <circle cx="330" cy="260" r="210" fill="#c2501c" fill-opacity="0.06" stroke="#c2501c" stroke-width="2.5" stroke-dasharray="9 8"/>
+      <rect x="30" y="244" width="160" height="32" fill="#3b414a"/>
+      <rect x="470" y="244" width="160" height="32" fill="#3b414a"/>
+      <circle cx="330" cy="260" r="70" fill="#2a78d6"/>
+      <text x="330" y="253" text-anchor="middle" font-size="23" style="fill:#fff">robot</text>
+      <text x="330" y="283" text-anchor="middle" font-size="23" style="fill:#fff">1 m</text>
+      <!-- opening dimension -->
+      <path d="M190 366 H470 M190 354 V378 M470 354 V378" stroke="#14171c" stroke-width="2" fill="none"/>
+      <text x="330" y="400" text-anchor="middle" font-size="24">2 m opening</text>
+      <!-- side margin -->
+      <path d="M190 190 H260 M190 180 V200 M260 180 V200" stroke="#14171c" stroke-width="2" fill="none"/>
+      <text x="225" y="168" text-anchor="middle" font-size="22">0.5 m</text>
+      <!-- GPS radius -->
+      <path d="M330 190 V50" stroke="#c2501c" stroke-width="2.5"/>
+      <text x="344" y="118" font-size="21">GPS noise</text>
+      <text x="344" y="147" font-size="21">1σ = 1.5 m</text>
+    </svg>
+    <ul class="abs risks">
+      <li>GPS is noisy or missing</li>
+      <li>Wheels slip</li>
+      <li>Sensors report wrong values</li>
+    </ul>
+    <div class="foot">Robot footprint, opening width and GPS noise are from our simulation. Drawn to scale.</div>
+  </div>
+  <div class="notes"><b>SPEAKER NOTES · about 50 s</b>
+    Our project is about a ground robot that has to drive to a goal without hitting anything, in a setting like search and rescue. To do that the robot needs to know where it is. However the sensors it uses for that are not reliable -- GPS can be noisy or gone, the wheels slip, and a sensor can start reporting wrong values. To give a sense of scale, we plan for a robot 1 meter across and one opening on our course is 2 meters wide, which leaves about half a meter on each side. The GPS noise in our simulation has a standard deviation of 1.5 meters. So the robot needs a better position estimate, a way to notice a bad sensor, and a rule for when it should not move.
+  </div>
+</section>
+
+<!-- 2. CHALLENGE -->
+<section class="block">
+  <div class="slide">
+    <h1>Biggest challenge: drone heading error</h1>
+    <svg class="abs" style="left:64px;top:128px" width="740" height="520" viewBox="0 0 740 520" role="img"
+         aria-label="Position error without and with the drone. Before the fix 0.97 and 1.17 meters. After the fix 0.98 and 0.14 meters.">
+      <!-- legend -->
+      <rect x="0" y="6" width="18" height="18" rx="3" fill="#8b919a"/><text x="28" y="23" font-size="22">Without drone</text>
+      <rect x="220" y="6" width="18" height="18" rx="3" fill="#2a78d6"/><text x="248" y="23" font-size="22">With drone</text>
+      <text x="0" y="62" font-size="20" style="fill:#4d545e">Position error, RMSE (m)</text>
+      <!-- baseline y=390; 220 px = 1 m -->
+      <path d="M0 390.5 H740" stroke="#9aa0a8" stroke-width="1"/>
+      <path fill="#8b919a" d="M80 390 V180.6 q0-4 4-4 H162 q4 0 4 4 V390 Z"><title>Before fix, without drone: 0.969 m</title></path>
+      <path fill="#2a78d6" d="M168 390 V136 q0-4 4-4 H250 q4 0 4 4 V390 Z"><title>Before fix, with drone: 1.172 m</title></path>
+      <path fill="#8b919a" d="M470 390 V178 q0-4 4-4 H552 q4 0 4 4 V390 Z"><title>After fix, without drone: 0.982 m</title></path>
+      <path fill="#2a78d6" d="M558 390 V364.3 q0-4 4-4 H640 q4 0 4 4 V390 Z"><title>After fix, with drone: 0.135 m</title></path>
+      <text x="123" y="164" text-anchor="middle" font-size="26">0.97</text>
+      <text x="211" y="120" text-anchor="middle" font-size="26" font-weight="600">1.17</text>
+      <text x="513" y="162" text-anchor="middle" font-size="26">0.98</text>
+      <text x="601" y="348" text-anchor="middle" font-size="26" font-weight="600">0.14</text>
+      <text x="167" y="428" text-anchor="middle" font-size="26" font-weight="600">Before fix</text>
+      <text x="557" y="428" text-anchor="middle" font-size="26" font-weight="600">After fix</text>
+      <text x="167" y="468" text-anchor="middle" font-size="21">Truth inside 95% ellipse: 0%</text>
+      <text x="557" y="468" text-anchor="middle" font-size="21">Truth inside 95% ellipse: 100%</text>
+      <text x="167" y="496" text-anchor="middle" font-size="19" style="fill:#4d545e">(with drone)</text>
+      <text x="557" y="496" text-anchor="middle" font-size="19" style="fill:#4d545e">(with drone)</text>
+    </svg>
+    <div class="abs side">
+      <div class="big">17.9°</div>
+      <p>heading bias in the drone's PX4 estimate, before the fix</p>
+      <h2>CAUSE</h2>
+      <p>Magnetometer mismatch in that PX4 version</p>
+      <h2>FIX</h2>
+      <p>Moved to the upstream PX4 fix and added a check that rejects the old settings</p>
+    </div>
+    <div class="foot">Simulation, seed 513, GPS off from start, drone hovering. Separate runs before and after.</div>
+  </div>
+  <div class="notes"><b>SPEAKER NOTES · about 40 s</b>
+    The biggest challenge came when we connected the drone's PX4 position to the ground robot. The drone was supposed to help, however error went from 0.97 meters without it to 1.17 with it, and the true position was inside the filter's 95% ellipse 0% of the time. We compared the drone's heading to the simulator's true heading and it was off by about 18 degrees, from a magnetometer mismatch in that PX4 version. Our uncertainty math covers random noise, not a bias like that. After moving to a version with the upstream fix, error with the drone dropped to 0.14 meters.
+  </div>
+</section>
+
+<!-- 3. CONCLUSION -->
+<section class="block">
+  <div class="slide">
+    <h1>Conclusion</h1>
+    <ol class="abs contrib">
+      <li><span class="n">1</span><div><strong>Drone-assisted localization with uncertainty</strong><span class="sub">Lower error in all 18 paired drift-route and camera trials</span></div></li>
+      <li><span class="n">2</span><div><strong>Learned fault detector running live</strong><span class="sub">Can stop the robot through the supervisor</span></div></li>
+      <li><span class="n">3</span><div><strong>Model-checked supervisor</strong><span class="sub">11 properties hold over all 92 reachable states of the model</span></div></li>
+    </ol>
+    <div class="abs learned">
+      <small>WHAT WE LEARNED</small>
+      <div>Check the assumptions behind an uncertainty estimate against measurements</div>
+    </div>
+  </div>
+  <div class="notes"><b>SPEAKER NOTES · about 30 s</b>
+    So to wrap up, we set up drone-assisted localization that carries the drone's uncertainty, ran a learned fault detector live that can stop the robot, and checked the supervisor's stop or go logic against 11 properties over all 92 states its model can reach. The main thing we learned is to check the assumptions behind an uncertainty estimate against measurements, since our filter was confident while it was wrong.
+  </div>
+</section>
+
+<script>
+  function fit() {
+    const z = Math.min(1, (document.documentElement.clientWidth - 32) / 1280);
+    document.querySelectorAll('.block').forEach(b => b.style.zoom = z);
+  }
+  addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>
