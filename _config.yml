@@ -1,3 +1,4 @@
 exclude:
   - external/
   - ros2_ws/
+  - paper/
