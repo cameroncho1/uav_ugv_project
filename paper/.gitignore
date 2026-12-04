@@ -1,0 +1,5 @@
+# Local only: student numbers, the compiled draft that contains them, and course handouts.
+student_ids.tex
+paper_draft.pdf
+CSCI_513_*.pdf
+__pycache__/

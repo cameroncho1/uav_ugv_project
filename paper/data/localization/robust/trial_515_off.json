@@ -1,0 +1,64 @@
+{
+  "scenario": "off",
+  "seed": 515,
+  "estimate_topic": "/ugv/localization/pose",
+  "route": "long",
+  "duration_s": 91.0,
+  "start_simulation_time_s": 5.636,
+  "measurement_profile": "drift",
+  "anchor_source": "simulated",
+  "relative_source": "simulated",
+  "uav_heading_enabled": false,
+  "uav_altitude_setpoint_m": null,
+  "shared_position_stddev_m": 0.0,
+  "systematic_position_stddev_m": 0.0,
+  "observer_model": "fixed",
+  "relative_outlier_every": 10,
+  "relative_dropout_interval_s": [
+    35.0,
+    55.0
+  ],
+  "uav_messages": 266,
+  "uav_heading_messages": 0,
+  "uav_diagnostics": {
+    "invalid_relative": 1,
+    "expired": 3,
+    "accepted": 274,
+    "jump_rejected": 31
+  },
+  "gps_messages_after_disable": 0,
+  "gps_messages_total": 50,
+  "wheel_messages_total": 1750,
+  "wheel_messages_after_gps_disable": 1551,
+  "before_10s": {
+    "samples": 180,
+    "mean_error_m": 0.18763988404098397,
+    "rmse_m": 0.19633572725649184,
+    "p95_error_m": 0.2866614898348372,
+    "max_error_m": 0.3465566808961178,
+    "mean_heading_error_deg": 1.3991133513600649,
+    "mean_planar_nees": 0.95183239371581,
+    "coverage_95": 1.0
+  },
+  "after_10s": {
+    "samples": 2414,
+    "mean_error_m": 0.3325475286792503,
+    "rmse_m": 0.437817119059642,
+    "p95_error_m": 0.8979590174326003,
+    "max_error_m": 0.93170645408241,
+    "mean_heading_error_deg": 6.209522641321128,
+    "mean_planar_nees": 1.1557204243853618,
+    "coverage_95": 0.9971002485501242
+  },
+  "comparison_topic": "/evaluation/baseline_pose",
+  "baseline_after_10s": {
+    "samples": 2414,
+    "mean_error_m": 0.748138479016326,
+    "rmse_m": 0.8425434545287891,
+    "p95_error_m": 1.3447343155304552,
+    "max_error_m": 1.4450767141424476,
+    "mean_heading_error_deg": 6.209513979611749,
+    "mean_planar_nees": 0.35214180918619475,
+    "coverage_95": 1.0
+  }
+}
